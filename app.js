@@ -37,7 +37,7 @@ function createEvidenceCard(item) {
   frame.className = 'image-frame';
   const image = document.createElement('img');
   if (item.image) {
-    image.src = `/${item.image}`;
+    image.src = new URL(item.image, SITE_BASE).href;
     image.alt = '';
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -80,11 +80,13 @@ function renderArchive(target, items) {
   }));
 }
 
+const SITE_BASE = new URL('.', document.currentScript ? document.currentScript.src : location.href);
+
 async function loadRecognition() {
   const targets = [...document.querySelectorAll('[data-evidence-preview]')];
   if (!targets.length) return;
   try {
-    const response = await fetch('/assets/recognition/manifest.json');
+    const response = await fetch(new URL('assets/recognition/manifest.json', SITE_BASE));
     if (!response.ok) throw new Error('Recognition manifest unavailable');
     const items = (await response.json()).sort(newestFirst);
     targets.forEach((target) => {

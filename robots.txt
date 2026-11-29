@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ankool.github.io/sitemap.xml
