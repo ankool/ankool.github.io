@@ -28,7 +28,7 @@ const newestFirst = (a, b) => (b.date || b.year).localeCompare(a.date || a.year)
 function createEvidenceCard(item) {
   const link = document.createElement('a');
   link.className = 'evidence-card';
-  link.href = item.url || `/${item.image}`;
+  link.href = item.url || new URL(item.image, SITE_BASE).href;
   link.target = '_blank';
   link.rel = 'noreferrer';
   link.setAttribute('aria-label', `Open evidence preview: ${item.title}`);
@@ -68,7 +68,7 @@ function renderArchive(target, items) {
     records.forEach((item) => {
       const entry = document.createElement('li');
       const link = document.createElement('a');
-      link.href = item.url || `/${item.image}`;
+      link.href = item.url || new URL(item.image, SITE_BASE).href;
       link.target = '_blank';
       link.rel = 'noreferrer';
       link.textContent = item.title;
@@ -102,3 +102,50 @@ async function loadRecognition() {
 }
 
 loadRecognition();
+
+
+/* Motion layer: progressive enhancement. Content is fully visible without JS
+   or when the visitor prefers reduced motion. */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  root.classList.add('motion');
+
+  const targets = document.querySelectorAll([
+    '.section-heading', '.metric-strip', '.opmodel', '.staircase', '.outcome-grid', '.operating-grid',
+    '.stack', '.eco', '.case-study', '.leadership-grid', '.impact-list', '.patent-list', '.evidence-block', '.loop-back'
+  ].join(','));
+  targets.forEach((el) => el.classList.add('reveal'));
+
+  const countUp = (el) => {
+    const text = el.textContent.trim();
+    const m = text.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    const [, pre, num, post] = m;
+    const target = parseFloat(num.replace(/,/g, ''));
+    if (!isFinite(target) || target === 0) return;
+    const commas = num.includes(',');
+    const fmt = (v) => { const r = Math.round(v); return commas ? r.toLocaleString('en-US') : String(r); };
+    el.setAttribute('aria-label', text);
+    const start = performance.now(), dur = 1100;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = pre + fmt(target * eased) + post;
+      if (t < 1) requestAnimationFrame(tick); else el.textContent = text;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('is-in');
+      el.querySelectorAll('.metric strong, .outcome strong').forEach(countUp);
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  targets.forEach((el) => io.observe(el));
+})();

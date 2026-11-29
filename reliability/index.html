@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How this site is run | Ankur Sharma</title>
+  <meta name="description" content="Service-level objectives, release gates and deploy history for ankool.github.io, measured at build time.">
+  <link rel="canonical" href="https://ankool.github.io/reliability/"><link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2"><link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=17">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ankur Sharma"><meta property="og:title" content="How this site is run | Ankur Sharma"><meta property="og:description" content="Service-level objectives, release gates and deploy history, measured at build time."><meta property="og:url" content="https://ankool.github.io/reliability/"><meta property="og:image" content="https://ankool.github.io/assets/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ankur Sharma, engineering leadership"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ankool.github.io/assets/og-card.png"><meta name="theme-color" content="#111b29">
+</head>
+<body data-page="platform-engineering">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner shell">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">AS</span><span><span class="brand-name">Ankur Sharma</span><br><span class="brand-context">How this site is run</span></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-menu-button><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-primary-nav><a href="../index.html">Home</a><a href="../enterprise-ai/index.html">Enterprise AI</a><a href="../platform-engineering/index.html">Platform Engineering</a><a href="../software-engineering/index.html">Product Engineering</a>
+        <a href="#contact">Contact</a></nav>
+  </div><span class="read-progress" aria-hidden="true"></span></header>
+  <nav class="subnav" aria-label="Sections"><div class="shell"><a href="#slos">Objectives</a><a href="#pipeline">Release pipeline</a><a href="#pages">By page</a><a href="#deploys">Deploy log</a></div></nav>
+  <main id="main">
+    <section class="page-hero shell" id="overview" aria-labelledby="page-title"><div class="page-hero-grid">
+      <div><p class="eyebrow">How this site is run</p><h1 id="page-title">Run like a production service.</h1>
+      <p class="lede">Service-level objectives first, automated release gates, and owner approval for every claim and every deploy. Figures are measured at build time; nothing on this site is tracked live.</p></div>
+      <aside class="page-kicker"><span>Last measured</span><strong>2026-11-29</strong><p>7 of 7 objectives met. Lighthouse (mobile), axe-core and a network check, run before each release.</p></aside>
+    </div></section>
+
+    <section class="section compact shell" id="slos" aria-labelledby="slo-title">
+      <header class="section-heading"><div><p class="eyebrow">Service-level objectives</p><h2 id="slo-title">Targets set first, measured every release</h2></div><p>Each objective is checked on every page; the latest value shown is the worst page.</p></header>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Service-level objectives">
+      <table class="slo-table">
+        <thead><tr><th scope="col">Objective</th><th scope="col">Target</th><th scope="col">Latest</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Performance<span>Lighthouse, mobile</span></th><td>≥ 90</td><td>99</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Largest Contentful Paint<span>Core Web Vitals, mobile</span></th><td>≤ 2.5 s</td><td>1.9 s</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Layout stability<span>Cumulative Layout Shift</span></th><td>≤ 0.1</td><td>0.038</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Page weight<span>Compressed transfer per page</span></th><td>≤ 250 KB</td><td>154 KB</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Accessibility<span>WCAG 2.2 AA, light and dark, desktop and mobile</span></th><td>0 violations</td><td>0 violations</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Privacy<span>Trackers, cookies, third-party requests</span></th><td>0 · 0 · 0</td><td>0 · 0 · 0</td><td><span class="slo-ok">Met</span></td></tr>
+<tr><th scope="row">Claims governance<span>Figures published only from the approved allowlist</span></th><td>100%</td><td>19 approved claims</td><td><span class="slo-ok">Met</span></td></tr>
+        </tbody></table></div>
+      <p class="slo-note">Availability is provided by GitHub Pages and is not separately measured from here.</p>
+    </section>
+
+    <section class="section section-rule shell" id="pipeline" aria-labelledby="pipeline-title">
+      <header class="section-heading"><div><p class="eyebrow">Release pipeline</p><h2 id="pipeline-title">No claim ships without approval</h2></div><p>Built with an AI coding agent working inside the same controls: no figure outside the allowlist, every gate before release, owner approval for every push.</p></header>
+      <ol class="pipeline">
+        <li><span>01</span><strong>Owner-confirmed facts</strong><p>Private knowledge base; status and approval recorded per claim.</p></li>
+        <li><span>02</span><strong>Public claims allowlist</strong><p>Deny by default; 19 claims approved for public use.</p></li>
+        <li><span>03</span><strong>7 release gates</strong><p>Automated checks run on every build; any failure stops the release.</p></li>
+        <li class="pipeline-gate"><span>04</span><strong>Owner approval</strong><p>Every push and every deploy is approved by a person.</p></li>
+        <li><span>05</span><strong>Deploy</strong><p>GitHub Actions publishes the reviewed build to GitHub Pages.</p></li>
+      </ol>
+      <ul class="gate-list">
+<li><strong>Banned figures</strong><span>Blocks figures and wording not yet approved for public use.</span></li>
+<li><strong>Personal data</strong><span>Blocks phone numbers and any email address other than the published one.</span></li>
+<li><strong>Claims allowlist</strong><span>Every allowlisted claim must have an owner-approved record.</span></li>
+<li><strong>Resume baseline</strong><span>The approved base resume must match its pinned SHA-256 hash.</span></li>
+<li><strong>Workflow wiring</strong><span>Every workflow step must name a known agent and a known gate.</span></li>
+<li><strong>Agent definitions</strong><span>Every agent must declare its name, description, tools and model.</span></li>
+<li><strong>Resume wording</strong><span>Enforces the approved title wording and mandate dates.</span></li>
+      </ul>
+    </section>
+
+    <section class="section compact section-rule shell" id="pages" aria-labelledby="pages-title">
+      <header class="section-heading"><div><p class="eyebrow">By page</p><h2 id="pages-title">Lighthouse, mobile</h2></div><p>Scores out of 100, measured on the compressed build before release.</p></header>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Lighthouse scores by page">
+      <table class="data-table">
+        <thead><tr><th scope="col">Page</th><th scope="col">Performance</th><th scope="col">Accessibility</th><th scope="col">Best practices</th><th scope="col">SEO</th><th scope="col">LCP</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Home</th><td>99</td><td>100</td><td>100</td><td>100</td><td>1.9 s</td><td>154 KB</td></tr>
+<tr><th scope="row">Enterprise AI</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1.7 s</td><td>115 KB</td></tr>
+<tr><th scope="row">Platform Engineering</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1.7 s</td><td>115 KB</td></tr>
+<tr><th scope="row">Product Engineering</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1.7 s</td><td>115 KB</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="section compact section-rule shell" id="deploys" aria-labelledby="deploys-title">
+      <header class="section-heading"><div><p class="eyebrow">Deploy log</p><h2 id="deploys-title">Recent releases</h2></div><p>Newest first, from the public repository's history.</p></header>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Deploy log">
+      <table class="data-table deploy-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+<tr><td>2026-11-29</td><td>Diagrams: operating-model layers, career staircase, hero map fade</td></tr>
+<tr><td>2026-11-29</td><td>Type and spacing system v2: self-hosted Inter + Source Serif 4, one type scale, 8px rhythm</td></tr>
+<tr><td>2026-11-29</td><td>Show title once in hero (mandate panel); drop duplicate eyebrow</td></tr>
+<tr><td>2026-11-28</td><td>Publish November refresh: approved title wording, hero map, OG card, dark mode</td></tr>
+<tr><td>2026-10-11</td><td>Keep contact links in footer only</td></tr>
+        </tbody></table></div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact"><div class="footer-grid shell"><div><p class="eyebrow">Contact</p><h3>Conversations on engineering leadership.</h3></div><div class="footer-links"><a href="mailto:ankool@gmail.com">ankool@gmail.com</a><a href="https://www.linkedin.com/in/ankool/">linkedin.com/in/ankool</a><a class="footer-quiet" href="../reliability/index.html">How this site is run</a></div></div></footer>
+  <script defer src="../app.js?v=7"></script>
+</body>
+</html>
