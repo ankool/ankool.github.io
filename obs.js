@@ -117,7 +117,7 @@
   const [evSec, evBody] = section('Evals and guardrails', 'MEASURED', true);
   const evTable = el('dl', 'obs-grid');
   MEASURED.forEach(([k, v, n]) => { const r = el('div'); r.append(el('dt', null, k), el('dd', null, v), el('small', null, n)); evTable.append(r); });
-  evBody.append(evTable, el('p', 'obs-note', 'Gates and tests re-run 24 Dec 2026; Lighthouse and accessibility last measured 29 Nov 2026.'));
+  evBody.append(evTable, el('p', 'obs-note', 'Gates and tests run on every build; Lighthouse and accessibility are measured before each release.'));
 
   // 3. AI build telemetry
   const [aiSec, aiBody] = section('AI build telemetry', 'SIMULATED', false);
