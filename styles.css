@@ -752,3 +752,7 @@ html.motion .lane-map .lane-agents li { opacity: .35; transition: opacity .4s ea
 html.motion .lane-map.is-in .lane-agents li { opacity: 1; }
 html.motion .lane-map.is-in .lane-out { animation: lane-ping 2.4s ease-out calc(1.2s + var(--lane) * .6s) 2; }
 @keyframes lane-ping { 0% { box-shadow: 0 0 0 0 rgba(33,95,154,.35); } 70%, 100% { box-shadow: 0 0 0 10px rgba(33,95,154,0); } }
+.case-when { margin: 0 0 var(--sp-2); color: var(--blue); font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.craft-proof { margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); font-size: var(--fs-small); line-height: 1.55; color: var(--muted); border: 1px dashed var(--line); }
+.craft-proof strong { display: block; margin-bottom: var(--sp-1); color: var(--ink); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
+.craft-proof a, .craft-practice a { color: var(--blue); }
