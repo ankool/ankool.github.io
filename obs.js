@@ -79,7 +79,8 @@
   tab.type = 'button';
   tab.setAttribute('aria-expanded', 'false');
   tab.setAttribute('aria-controls', 'obs-panel');
-  tab.append(el('span', 'obs-dot'), el('span', 'obs-tab-text', 'Observability · Evals'));
+  tab.setAttribute('aria-label', 'How this site is built and run: observability, evals and guardrails');
+  tab.append(el('span', 'obs-dot'), el('span', 'obs-tab-text', 'How it’s built'));
 
   panel = el('aside', 'obs-panel');
   panel.id = 'obs-panel';
