@@ -114,7 +114,7 @@ loadRecognition();
 
   const targets = document.querySelectorAll([
     '.section-heading', '.metric-strip', '.opmodel', '.staircase', '.outcome-grid', '.operating-grid',
-    '.stack', '.eco', '.case-study', '.leadership-grid', '.impact-list', '.patent-list', '.evidence-block', '.loop-back'
+    '.stack', '.eco', '.craft-index', '.craft-chapter', '.case-study', '.leadership-grid', '.impact-list', '.patent-list', '.evidence-block', '.loop-back'
   ].join(','));
   targets.forEach((el) => el.classList.add('reveal'));
 
